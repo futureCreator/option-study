@@ -2,6 +2,11 @@ import { Quiz } from "@/components/Quiz";
 import { StrategyCard } from "@/components/StrategyCard";
 import { STRATEGIES } from "@/lib/strategies";
 
+export const longCall = STRATEGIES.find((s) => s.id === "long_call");
+export const longPut = STRATEGIES.find((s) => s.id === "long_put");
+export const shortCall = STRATEGIES.find((s) => s.id === "short_call");
+export const shortPut = STRATEGIES.find((s) => s.id === "short_put");
+
 ## 페이로프(Payoff)란?
 
 **만기 시점에 옵션의 가치가 얼마인가** 를 가격에 따라 그려놓은 그래프입니다. "이 가격이면 얼마 벌고/잃는다" 가 한눈에 보여서, 옵션 학습의 가장 핵심 도구예요.
@@ -27,13 +32,13 @@ import { STRATEGIES } from "@/lib/strategies";
 
 아래 카드를 눌러서 만기 시 손익이 어떻게 그려지는지 확인하세요. 슬라이더로 스프레드 폭을 조정하면 모양이 바뀝니다.
 
-<StrategyCard meta={STRATEGIES.find((s) => s.id === "long_call")!} spot={100} defaultOpen />
+<StrategyCard meta={longCall} spot={100} defaultOpen />
 
-<StrategyCard meta={STRATEGIES.find((s) => s.id === "long_put")!} spot={100} />
+<StrategyCard meta={longPut} spot={100} />
 
-<StrategyCard meta={STRATEGIES.find((s) => s.id === "short_call")!} spot={100} />
+<StrategyCard meta={shortCall} spot={100} />
 
-<StrategyCard meta={STRATEGIES.find((s) => s.id === "short_put")!} spot={100} />
+<StrategyCard meta={shortPut} spot={100} />
 
 ## 4가지 단순 포지션의 한 줄 요약
 

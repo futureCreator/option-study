@@ -2,6 +2,12 @@ import { Quiz } from "@/components/Quiz";
 import { StrategyCard } from "@/components/StrategyCard";
 import { STRATEGIES } from "@/lib/strategies";
 
+export const longCall = STRATEGIES.find((s) => s.id === "long_call");
+export const longPut = STRATEGIES.find((s) => s.id === "long_put");
+export const shortPut = STRATEGIES.find((s) => s.id === "short_put");
+export const coveredCall = STRATEGIES.find((s) => s.id === "covered_call");
+export const protectivePut = STRATEGIES.find((s) => s.id === "protective_put");
+
 ## 한 다리(leg)로 끝내는 4가지 + 현물 결합 2가지
 
 ### 1. 콜 매수 (Long Call)
@@ -11,7 +17,7 @@ import { STRATEGIES } from "@/lib/strategies";
 - **최대 손실**: 프리미엄
 - **언제**: 강한 상승을 예상하지만 현물 매수 자본은 부담스러울 때, 또는 레버리지가 필요할 때
 
-<StrategyCard meta={STRATEGIES.find((s) => s.id === "long_call")!} spot={100} />
+<StrategyCard meta={longCall} spot={100} />
 
 ### 2. 풋 매수 (Long Put)
 
@@ -20,7 +26,7 @@ import { STRATEGIES } from "@/lib/strategies";
 - **최대 손실**: 프리미엄
 - **언제**: 보유 자산 헤지, 또는 약세 베팅
 
-<StrategyCard meta={STRATEGIES.find((s) => s.id === "long_put")!} spot={100} />
+<StrategyCard meta={longPut} spot={100} />
 
 ### 3. 콜 매도 (Short Call) ⚠️
 
@@ -36,7 +42,7 @@ import { STRATEGIES } from "@/lib/strategies";
 - **최대 손실**: K까지 (행사가만큼 떨어지면 큰 손실)
 - **언제**: "이 가격이면 사도 좋다" 는 가격에서 풋 매도 → 프리미엄 받고 더 싸게 사거나 안 사거나
 
-<StrategyCard meta={STRATEGIES.find((s) => s.id === "short_put")!} spot={100} />
+<StrategyCard meta={shortPut} spot={100} />
 
 ### 5. 커버드콜 (Covered Call) — 보유자 추천
 
@@ -46,7 +52,7 @@ import { STRATEGIES } from "@/lib/strategies";
 - **장점**: 매달 안정적 인컴
 - **단점**: 큰 상승장에서 상승분이 제한됨
 
-<StrategyCard meta={STRATEGIES.find((s) => s.id === "covered_call")!} spot={100} />
+<StrategyCard meta={coveredCall} spot={100} />
 
 ### 6. 프로텍티브풋 (Protective Put) — 보험
 
@@ -55,7 +61,7 @@ import { STRATEGIES } from "@/lib/strategies";
 - **언제**: 큰 이벤트(FOMC, 규제) 전 단기 헤지
 - **결과**: 손실 최대치를 K − S까지 캡
 
-<StrategyCard meta={STRATEGIES.find((s) => s.id === "protective_put")!} spot={100} />
+<StrategyCard meta={protectivePut} spot={100} />
 
 ## 빠른 의사결정 표
 
