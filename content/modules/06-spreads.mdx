@@ -1,3 +1,86 @@
-## 작업 중
+import { Quiz } from "@/components/Quiz";
+import { StrategyCard } from "@/components/StrategyCard";
+import { STRATEGIES } from "@/lib/strategies";
 
-곧 컨텐츠가 추가됩니다.
+export const bullCallMeta = STRATEGIES.find((s) => s.id === "bull_call_spread");
+export const bearPutMeta = STRATEGIES.find((s) => s.id === "bear_put_spread");
+export const bullPutMeta = STRATEGIES.find((s) => s.id === "bull_put_spread");
+export const bearCallMeta = STRATEGIES.find((s) => s.id === "bear_call_spread");
+
+## 스프레드란?
+
+**같은 종류의 옵션을 동시에 매수+매도** 해서 손익 모양을 다듬는 전략. 양쪽이 만기/행사가 차이로 갈리며, 가장 흔한 건 행사가가 다른 **수직 스프레드(Vertical)** 입니다.
+
+장점:
+- 단순 매수보다 **프리미엄 비용이 싸다** (한쪽 매도로 상쇄)
+- 손실이 **명확히 캡핑** 됨
+
+단점:
+- 이익도 캡핑됨 (한쪽이 깎아먹음)
+
+## 1. 불 콜 스프레드 (Bull Call Spread) — 강세 + IV 상승 기대
+
+**낮은 행사가 콜 매수 + 높은 행사가 콜 매도.** 강세 전망인데 무한대 상승까지는 기대하지 않고, 매수 비용만 줄이고 싶을 때.
+
+- **언제**: 적당한 상승 (예: BTC $70k → $75k 정도) 예상
+- **최대 이익**: K2 − K1 − 순 프리미엄
+- **최대 손실**: 순 프리미엄(데빗)
+
+<StrategyCard meta={bullCallMeta} spot={100} defaultOpen />
+
+## 2. 베어 풋 스프레드 (Bear Put Spread) — 약세 + IV 상승 기대
+
+**높은 행사가 풋 매수 + 낮은 행사가 풋 매도.** 적당한 하락에 베팅.
+
+<StrategyCard meta={bearPutMeta} spot={100} />
+
+## 3. 불 풋 스프레드 (Bull Put Spread) — 강세 + IV 하락 기대 (크레딧)
+
+**낮은 행사가 풋 매수 + 높은 행사가 풋 매도.** 즉시 프리미엄을 받고(크레딧), 가격이 떨어지지 않으면 그 프리미엄을 그대로 챙김.
+
+- **언제**: "안 떨어질 것 같다" 는 강한 확신
+- **장점**: 시간이 친구 (세타 +)
+- **단점**: 떨어지면 손실. 단, 손실은 제한됨.
+
+<StrategyCard meta={bullPutMeta} spot={100} />
+
+## 4. 베어 콜 스프레드 (Bear Call Spread) — 약세 + IV 하락 기대 (크레딧)
+
+거울 버전. "안 오를 것 같다" 는 확신 + 시간 친구.
+
+<StrategyCard meta={bearCallMeta} spot={100} />
+
+## 데빗 vs 크레딧 — 한 줄 정리
+
+| | 매수 위주 (데빗) | 매도 위주 (크레딧) |
+|---|---|---|
+| 진입 시 현금 | 지불 | 수령 |
+| 시간 (세타) | 적 | 친구 |
+| 변동성 (베가) | 친구 | 적 |
+| 큰 변동 | 좋음 | 나쁨 |
+
+> 💡 **방향성 + 변동성** 두 축으로 스프레드를 골라야 합니다. 강세를 본다고 무조건 불 콜 스프레드가 답은 아니에요.
+
+<Quiz
+  moduleId={6}
+  questions={[
+    {
+      q: "BTC가 $70k. '안 떨어질 것 같고 IV도 높다' 면 가장 자연스러운 선택?",
+      options: ["불 콜 스프레드 (데빗)", "불 풋 스프레드 (크레딧)", "베어 풋 스프레드"],
+      answerIndex: 1,
+      explain: "약하지 않은 강세 + IV 하락 기대 → 크레딧 풋 스프레드. 시간이 내 편.",
+    },
+    {
+      q: "데빗 스프레드의 특징은?",
+      options: ["진입 시 프리미엄을 받는다", "세타가 친구", "최대 손실 = 진입 시 지불한 순 프리미엄"],
+      answerIndex: 2,
+      explain: "데빗은 매수 위주라 비용 지불, 손실은 그 비용에 캡핑.",
+    },
+    {
+      q: "스프레드의 핵심 장점은?",
+      options: ["이익이 무한대", "비용 절감 + 손실 캡", "변동성에서 자유로움"],
+      answerIndex: 1,
+      explain: "양쪽 다리로 비용을 줄이고 손실을 명확히 캡핑하는 게 스프레드의 본질.",
+    },
+  ]}
+/>
