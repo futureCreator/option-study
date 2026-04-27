@@ -1,3 +1,84 @@
-## 작업 중
+import { Quiz } from "@/components/Quiz";
+import { StrategyCard } from "@/components/StrategyCard";
+import { STRATEGIES } from "@/lib/strategies";
 
-곧 컨텐츠가 추가됩니다.
+export const longStraddleMeta = STRATEGIES.find((s) => s.id === "long_straddle");
+export const longStrangleMeta = STRATEGIES.find((s) => s.id === "long_strangle");
+export const ironCondorMeta = STRATEGIES.find((s) => s.id === "iron_condor");
+export const longButterflyMeta = STRATEGIES.find((s) => s.id === "long_butterfly");
+
+## 변동성 전략 = 방향성보다 "얼마나 움직일까"에 베팅
+
+방향은 모르겠지만 "크게 움직일 것 같다" 또는 "안 움직일 것 같다" 일 때 쓰는 전략들.
+
+## 1. 롱 스트래들 (Long Straddle)
+
+**같은 행사가의 콜 + 풋 동시 매수.** 강한 폭발(큰 상승 OR 큰 하락) 예상.
+
+- **언제**: 큰 이벤트(반감기, FOMC, 큰 발표) 전, 방향은 모를 때
+- **최대 이익**: 무한대
+- **최대 손실**: 두 프리미엄 합 (이벤트가 별일 없이 지나가면 IV crush로 빠르게 손실)
+
+<StrategyCard meta={longStraddleMeta} spot={100} defaultOpen />
+
+## 2. 롱 스트랭글 (Long Strangle)
+
+스트래들과 비슷하지만 **다른 행사가의 OTM 콜과 OTM 풋 매수**. 더 싸지만 더 큰 움직임이 필요.
+
+<StrategyCard meta={longStrangleMeta} spot={100} />
+
+## 3. 숏 스트래들 (Short Straddle) — 위험!
+
+**같은 행사가의 콜 + 풋 동시 매도.** "거의 안 움직일 것 같다" 베팅 + 시간 + IV 하락이 모두 친구.
+
+- **위험**: 양방향 다 손실 무한대. **마진 콜 위험**.
+- 입문자에게는 강력 비추.
+
+## 4. 아이언 콘도르 (Iron Condor) — 안전한 횡보 베팅
+
+숏 스트래들의 손실을 캡핑한 버전. **OTM 풋 매수 + ITM 풋 매도 + ITM 콜 매도 + OTM 콜 매수.**
+
+- **언제**: BTC가 박스권에서 놀 것 같고 IV가 충분히 높을 때
+- **최대 이익**: 진입 시 받은 크레딧
+- **최대 손실**: 캡핑됨
+
+<StrategyCard meta={ironCondorMeta} spot={100} />
+
+## 5. 롱 버터플라이 (Long Butterfly)
+
+핀 포인트 횡보 베팅. **콜 K1 매수 + 콜 K2 (=ATM) 2개 매도 + 콜 K3 매수.** K2 근처에서 정확히 끝나면 큰 이익.
+
+<StrategyCard meta={longButterflyMeta} spot={100} />
+
+## 정리표
+
+| 전략 | 시장 전망 | IV 전망 | 최대 손실 |
+|---|---|---|---|
+| 롱 스트래들/스트랭글 | 큰 변동 | 상승 | 두 프리미엄 합 |
+| 숏 스트래들 | 횡보 | 하락 | 무제한 ⚠️ |
+| 아이언 콘도르 | 박스 | 하락 또는 유지 | 캡핑 |
+| 롱 버터플라이 | 핀포인트 횡보 | 어느 쪽이든 | 진입 비용 |
+
+<Quiz
+  moduleId={7}
+  questions={[
+    {
+      q: "BTC 반감기 1주일 전, '뭔가 크게 움직일 것 같지만 방향은 모르겠다'. 자연스러운 선택?",
+      options: ["롱 스트래들", "숏 스트래들", "커버드콜"],
+      answerIndex: 0,
+      explain: "방향 무관 + 큰 변동 베팅 = 롱 스트래들. 단, 이벤트 후 IV crush 주의.",
+    },
+    {
+      q: "아이언 콘도르의 특징은?",
+      options: ["박스권 베팅 + 손실 무제한", "박스권 베팅 + 손실 캡핑", "큰 변동 베팅"],
+      answerIndex: 1,
+      explain: "숏 스트래들의 손실 무제한 문제를 양쪽 OTM 옵션 매수로 캡핑한 게 콘도르.",
+    },
+    {
+      q: "롱 스트래들의 적은?",
+      options: ["IV 상승", "큰 가격 변동", "이벤트 후 IV crush"],
+      answerIndex: 2,
+      explain: "이벤트 후 IV가 급락하면 가격이 안 움직여도 베가로 손실.",
+    },
+  ]}
+/>
