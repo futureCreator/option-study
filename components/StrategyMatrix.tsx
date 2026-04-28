@@ -22,37 +22,41 @@ export function StrategyMatrix({ spot = 100 }: { spot?: number }) {
 
   return (
     <div className="my-4">
-      <div className="grid grid-cols-3 gap-2 mb-3">
-        <span className="text-xs text-(--color-muted) py-2">방향성</span>
-        {DIRECTIONS.map((d) => (
-          <button
-            key={d.id}
-            onClick={() => setDirection(d.id)}
-            className={`py-2 rounded-lg text-sm border ${
-              direction === d.id
-                ? "border-(--color-accent) bg-(--color-accent)/10 text-(--color-accent)"
-                : "border-(--color-border)"
-            }`}
-          >
-            {d.label}
-          </button>
-        ))}
+      <div className="mb-3">
+        <span className="block text-xs text-(--color-muted) mb-1.5">방향성</span>
+        <div className="grid grid-cols-3 gap-2">
+          {DIRECTIONS.map((d) => (
+            <button
+              key={d.id}
+              onClick={() => setDirection(d.id)}
+              className={`py-2 rounded-lg text-sm border ${
+                direction === d.id
+                  ? "border-(--color-accent) bg-(--color-accent)/10 text-(--color-accent)"
+                  : "border-(--color-border)"
+              }`}
+            >
+              {d.label}
+            </button>
+          ))}
+        </div>
       </div>
-      <div className="grid grid-cols-3 gap-2 mb-4">
-        <span className="text-xs text-(--color-muted) py-2">변동성 전망</span>
-        {VOLS.map((v) => (
-          <button
-            key={v.id}
-            onClick={() => setVol(v.id)}
-            className={`py-2 rounded-lg text-sm border ${
-              vol === v.id
-                ? "border-(--color-accent) bg-(--color-accent)/10 text-(--color-accent)"
-                : "border-(--color-border)"
-            }`}
-          >
-            {v.label}
-          </button>
-        ))}
+      <div className="mb-4">
+        <span className="block text-xs text-(--color-muted) mb-1.5">변동성 전망</span>
+        <div className="grid grid-cols-3 gap-2">
+          {VOLS.map((v) => (
+            <button
+              key={v.id}
+              onClick={() => setVol(v.id)}
+              className={`py-2 rounded-lg text-sm border ${
+                vol === v.id
+                  ? "border-(--color-accent) bg-(--color-accent)/10 text-(--color-accent)"
+                  : "border-(--color-border)"
+              }`}
+            >
+              {v.label}
+            </button>
+          ))}
+        </div>
       </div>
 
       {direction && vol ? (
